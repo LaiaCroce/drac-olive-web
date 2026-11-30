@@ -1,0 +1,45 @@
+/* =========================================================
+   FOGOSONS
+   La mateixa estructura que la resta de la web, amb els
+   colors del seu logo: taronja com a color principal i el
+   vermell com a suport. Només canvia les seccions de la
+   pàgina; el menú i el peu es queden amb els colors del Drac.
+   ========================================================= */
+
+.theme-fogosons > :not(.footer) {
+  --green-light: var(--orange);
+  --green-primary: var(--orange);
+  --tint: 247, 136, 23;
+  --tint-light: 247, 136, 23;
+}
+
+/* Text fosc sobre el taronja: el blanc no hi té prou contrast */
+.theme-fogosons .button-primary {
+  color: #140800;
+}
+
+.theme-fogosons .button-primary:hover {
+  background: var(--fogosons-red);
+  border-color: var(--fogosons-red);
+}
+
+/* Les línies decoratives dels subtítols, en vermell */
+.theme-fogosons .feature-section__eyebrow span {
+  background: var(--fogosons-red);
+}
+
+/* Logo en lloc del títol en text. L'alt "Fogosons" fa de títol
+   per als lectors de pantalla i els cercadors. */
+.hero-logo {
+  display: block;
+  width: min(560px, 100%);
+  height: auto;
+
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 600px) {
+  .hero-logo {
+    width: min(340px, 100%);
+  }
+}

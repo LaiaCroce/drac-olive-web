@@ -4,15 +4,37 @@ import FeatureSection from "../components/FeatureSection/FeatureSection";
 import ImageBanner from "../components/ImageBanner/ImageBanner";
 import Footer from "../components/Footer/Footer";
 import usePageTitle from "../hooks/usePageTitle";
+import XARXES from "../data/xarxes";
+import "./Fogosons.css";
+
+const instagramFogosons = XARXES.find((x) => x.id === "instagram-fogosons");
 
 export default function Fogosons() {
   usePageTitle("Fogosons");
   return (
-    <main>
+    <main className="theme-fogosons">
       <Hero
-        kicker="La colla · Fogosons"
-        title="Fogosons"
+        kicker="Batucada · Drac Olivé"
+        title={
+          <img
+            src="/imatges/logos/fogosons.png"
+            alt="Fogosons"
+            className="hero-logo"
+            width="1200"
+            height="916"
+          />
+        }
         description="La secció musical del Drac Olivé. Ritme, percussió i energia per acompanyar cada sortida."
+        primaryButton={{
+          label: "Contracta Fogosons",
+          link: "/contacte",
+        }}
+        secondaryButton={
+          instagramFogosons && {
+            label: "Instagram de Fogosons",
+            link: instagramFogosons.url,
+          }
+        }
       />
 
       <IntroSection
@@ -71,6 +93,7 @@ export default function Fogosons() {
         eyebrow="Fogosons"
         quote="Quan sona la percussió, el carrer es mou"
         text="Espai preparat per incorporar una fotografia potent de la batucada en acció."
+        watermark="/imatges/logos/fogosons-segell.png"
       />
 
       <Footer />
