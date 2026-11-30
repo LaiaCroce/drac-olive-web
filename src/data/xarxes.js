@@ -37,4 +37,7 @@ const XARXES = [
   },
 ];
 
+// Correu de contacte de la colla (formulari i pàgina de Contacte)
+export const CORREU = "dracolive.web@gmail.com";
+
 export default XARXES;

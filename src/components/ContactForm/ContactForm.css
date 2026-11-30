@@ -1,0 +1,138 @@
+/* Estils nous del formulari de contacte. Els bàsics (camps, files,
+   capçalera) són a src/pages/Contacte.css. */
+
+/* Que el menú fix no tapi el formulari quan s'hi baixa sol */
+.contact-form {
+  scroll-margin-top: calc(var(--navbar-height) + 20px);
+}
+
+/* ---------- Els tres camins ---------- */
+
+.contact-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-paths legend {
+  margin-bottom: 12px;
+  padding: 0;
+
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.contact-form .contact-path {
+  position: relative;
+
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 56px;
+  padding: 12px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #080808;
+
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  text-transform: none;
+
+  cursor: pointer;
+
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.contact-path:hover {
+  border-color: #3a3a3a;
+}
+
+/* El botó de ràdio queda amagat però continua sent accessible */
+.contact-path input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-path svg {
+  flex-shrink: 0;
+  color: var(--green-light);
+}
+
+.contact-form .contact-path--active {
+  border-color: var(--green-light);
+  background: rgba(var(--tint), 0.16);
+  color: var(--text);
+}
+
+.contact-path:focus-within {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* "(opcional)" al costat de l'etiqueta */
+.contact-form__optional {
+  color: var(--text-soft);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---------- Si no s'obre el correu ---------- */
+
+.contact-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 20px;
+
+  border: 1px dashed rgba(255, 210, 72, 0.5);
+  border-radius: var(--radius-md);
+  background: rgba(255, 210, 72, 0.05);
+}
+
+.contact-fallback p {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.contact-fallback strong {
+  color: var(--text);
+}
+
+.contact-form .contact-fallback textarea {
+  min-height: 150px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.contact-fallback__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-fallback__error {
+  color: var(--yellow) !important;
+}
+
+@media (max-width: 600px) {
+  .contact-paths {
+    grid-template-columns: 1fr;
+  }
+}

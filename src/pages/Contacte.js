@@ -7,7 +7,8 @@ import {
 
 import Hero from "../components/Hero/Hero";
 import Footer from "../components/Footer/Footer";
-import XARXES from "../data/xarxes";
+import ContactForm from "../components/ContactForm/ContactForm";
+import XARXES, { CORREU } from "../data/xarxes";
 import "./Contacte.css";
 import usePageTitle from "../hooks/usePageTitle";
 
@@ -16,28 +17,6 @@ export default function Contacte() {
     "Contacte",
     "Uneix-te al Drac Olivé o contracta'ns per a correfocs, cercaviles i batucada. Contacta amb la colla de foc d'Olesa de Montserrat."
   );
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const subject = formData.get("subject");
-    const message = formData.get("message");
-
-    const emailBody = [
-      `Nom: ${name}`,
-      `Correu: ${email}`,
-      "",
-      message,
-    ].join("\n");
-
-    window.location.href = `mailto:dracolive.web@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(emailBody)}`;
-  };
-
   return (
     <main className="contact-page">
       <Hero
@@ -59,15 +38,12 @@ export default function Contacte() {
               qualsevol altre dubte.
             </p>
 
-            <a
-              href="mailto:dracolive.web@gmail.com"
-              className="contact-direct-email"
-            >
+            <a href={`mailto:${CORREU}`} className="contact-direct-email">
               <FaEnvelope aria-hidden="true" />
 
               <span>
                 <small>Correu electrònic</small>
-                dracolive.web@gmail.com
+                {CORREU}
               </span>
             </a>
 
@@ -101,78 +77,7 @@ export default function Contacte() {
             </div>
           </div>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="contact-form__heading">
-              <p>Envia’ns un missatge</p>
-              <h2>Parlem</h2>
-            </div>
-
-            <div className="contact-form__row">
-              <label>
-                Nom
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="El teu nom"
-                  required
-                />
-              </label>
-
-              <label>
-                Correu
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="nom@correu.cat"
-                  required
-                />
-              </label>
-            </div>
-
-            <label>
-              Motiu del contacte
-              <select name="subject" defaultValue="" required>
-                <option value="" disabled>
-                  Selecciona una opció
-                </option>
-
-                <option value="Consulta sobre una actuació">
-                  Contractar una actuació
-                </option>
-
-                <option value="Vull formar part de la colla">
-                  Formar part de la colla
-                </option>
-
-                <option value="Consulta sobre merchandising">
-                  Merchandising
-                </option>
-
-                <option value="Consulta general">
-                  Altres consultes
-                </option>
-              </select>
-            </label>
-
-            <label>
-              Missatge
-              <textarea
-                name="message"
-                rows="7"
-                placeholder="Explica’ns breument en què et podem ajudar..."
-                required
-              />
-            </label>
-
-            <button type="submit" className="button-primary">
-              Enviar missatge
-            </button>
-
-            <p className="contact-form__notice">
-              En prémer el botó s’obrirà la teva aplicació de correu amb el
-              missatge preparat.
-            </p>
-          </form>
+          <ContactForm />
         </div>
       </section>
 
