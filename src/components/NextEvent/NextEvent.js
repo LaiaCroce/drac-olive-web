@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FaMapMarkerAlt } from "react-icons/fa";
 import { getUpcomingEvents } from "../../services/events";
+import formatEventDate from "../../utils/formatEventDate";
 import EventCalendar from "./EventCalendar";
 import "./NextEvent.css";
 
@@ -66,6 +68,7 @@ function NextEvent() {
   }
 
   const eventDate = selectedEvent.data.toDate();
+  const { weekday, day, month, time } = formatEventDate(eventDate);
 
   return (
     <section className="next-event-section">
@@ -87,23 +90,24 @@ function NextEvent() {
           <p className="next-event-label">propera sortida</p>
 
           <div className="next-event-card-content">
-            <div className="next-event-date">
-              <strong>{eventDate.getDate()}</strong>
-              <small>
-                {eventDate.toLocaleDateString("ca-ES", { month: "short" })}
-              </small>
-            </div>
+            <time
+              className="next-event-date"
+              dateTime={eventDate.toISOString()}
+            >
+              <span className="next-event-date__day">{day}</span>
+              <span className="next-event-date__weekday">{weekday}</span>
+              <span className="next-event-date__month">{month}</span>
+              <span className="next-event-date__time">{time} h</span>
+            </time>
 
             <div className="next-event-info">
               <h3>{selectedEvent.titol}</h3>
-              <p>📍 {selectedEvent.lloc}</p>
-              <p>
-                🕒{" "}
-                {eventDate.toLocaleTimeString("ca-ES", {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </p>
+              {selectedEvent.lloc && (
+                <p className="next-event-place">
+                  <FaMapMarkerAlt aria-hidden="true" />
+                  <span>{selectedEvent.lloc}</span>
+                </p>
+              )}
             </div>
           </div>
         </article>

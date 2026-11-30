@@ -21,7 +21,7 @@ h2,
 h3,
 .image-banner__quote,
 .stat-card__number,
-.next-event-date strong,
+.next-event-date__day,
 .event-date__day {
   font-family: var(--font-display);
   font-synthesis: none;

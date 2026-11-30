@@ -111,38 +111,60 @@
   letter-spacing: 1px;
 }
 
+/* Data a dalt i informació a sota: amb la data al costat, la columna
+   quedava massa estreta i el títol ocupava quatre línies */
 .next-event-card-content {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 28px;
-
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
 
   flex: 1;
 }
 
+/* Mateix format que l'Agenda: número gran en groc i, al costat,
+   el dia de la setmana, el mes i l'hora */
 .next-event-date {
-  padding-right: 24px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
 
-  border-right: 1px solid var(--border);
+  padding-bottom: 22px;
 
-  text-align: center;
+  border-bottom: 1px solid var(--border);
 }
 
-.next-event-date strong {
-  display: block;
+.next-event-date__day {
+  grid-row: 1 / 4;
 
-  color: var(--text);
+  color: var(--yellow);
 
   font-size: clamp(3.6rem, 5vw, 4.5rem);
   line-height: 1;
 }
 
-.next-event-date small {
-  color: var(--green-light);
+.next-event-date__weekday {
+  color: var(--text-soft);
 
+  font-size: 0.8rem;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  font-weight: bold;
+}
+
+.next-event-date__month {
+  color: var(--text);
+
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.next-event-date__time {
+  color: var(--text-soft);
+
+  font-size: 0.95rem;
 }
 
 .next-event-info {
@@ -150,9 +172,11 @@
 }
 
 .next-event-info h3 {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
 
-  font-size: clamp(1.6rem, 2vw, 2rem);
+  color: var(--green-light);
+
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
   line-height: 1.05;
 
   text-transform: uppercase;
@@ -160,10 +184,24 @@
   overflow-wrap: break-word;
 }
 
-.next-event-info p {
-  margin: 10px 0;
+.next-event-place {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 
-  color: var(--text-soft);
+  margin: 0;
+
+  color: var(--text);
+
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.next-event-place svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+
+  color: var(--green-light);
 }
 
 .next-event-detail:hover {
@@ -239,33 +277,22 @@
   }
 
   .next-event-card-content {
-    grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
   }
 
   .next-event-date {
-    padding-right: 0;
     padding-bottom: 20px;
-
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-
-    text-align: left;
   }
 
-  .next-event-date strong {
-    font-size: 3.7rem;
-  }
-
-  .next-event-date small {
-    font-size: 0.82rem;
+  .next-event-date__day {
+    font-size: 3.4rem;
   }
 
   .next-event-info h3 {
     font-size: 1.55rem;
   }
 
-  .next-event-info p {
+  .next-event-place {
     font-size: 0.92rem;
   }
 }
@@ -287,7 +314,7 @@
     font-size: 2.15rem;
   }
 
-  .next-event-date strong {
-    font-size: 3.3rem;
+  .next-event-date__day {
+    font-size: 3rem;
   }
 }

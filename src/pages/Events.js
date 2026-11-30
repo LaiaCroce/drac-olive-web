@@ -5,23 +5,7 @@ import Hero from "../components/Hero/Hero";
 import Footer from "../components/Footer/Footer";
 import "./Events.css";
 import usePageTitle from "../hooks/usePageTitle";
-
-// Separa la data en peces per a la targeta: "dissabte", 5, "desembre", "22:00".
-// L'any només es mostra si no és l'actual (p. ex. sortides de gener des del desembre).
-function formatEventDate(date) {
-  const isThisYear = date.getFullYear() === new Date().getFullYear();
-  const month = date.toLocaleDateString("ca-ES", { month: "long" });
-
-  return {
-    weekday: date.toLocaleDateString("ca-ES", { weekday: "long" }),
-    day: date.getDate(),
-    month: isThisYear ? month : `${month} ${date.getFullYear()}`,
-    time: date.toLocaleTimeString("ca-ES", {
-      hour: "2-digit",
-      minute: "2-digit",
-    }),
-  };
-}
+import formatEventDate from "../utils/formatEventDate";
 
 export default function Events() {
   usePageTitle(
