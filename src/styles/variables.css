@@ -1,6 +1,8 @@
 :root {
   /* Colors oficials de la colla (paleta de la comissió de disseny) */
-  --green-primary: #33882c;
+  /* #33882C oficial, un punt més fosc: el text blanc dels botons
+     hi arriba al contrast mínim d'accessibilitat (4,5:1) */
+  --green-primary: #32862b;
   --green-light: #3bb134;
   --yellow: #ffd248;
   --orange: #f78817;
