@@ -4,8 +4,10 @@ import Hero from "../components/Hero/Hero";
 import Footer from "../components/Footer/Footer";
 
 import "./NotFound.css";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function NotFound() {
+  usePageTitle("Pàgina no trobada");
   return (
     <main>
       <Hero

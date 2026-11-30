@@ -3,8 +3,10 @@ import IntroSection from "../components/IntroSection/IntroSection";
 import NewsGrid from "../components/NewsGrid/NewsGrid";
 import ImageBanner from "../components/ImageBanner/ImageBanner";
 import Footer from "../components/Footer/Footer";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Noticies() {
+  usePageTitle("Notícies");
   return (
     <main>
       <Hero

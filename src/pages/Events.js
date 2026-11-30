@@ -2,8 +2,11 @@ import { useEffect, useState } from "react";
 import { getUpcomingEvents } from "../services/events";
 import Footer from "../components/Footer/Footer";
 import "./Events.css";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Events() {
+  usePageTitle("Agenda");
+
   const [events, setEvents] = useState([]);
   const [status, setStatus] = useState("loading");
 

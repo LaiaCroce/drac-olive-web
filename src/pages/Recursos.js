@@ -3,8 +3,10 @@ import IntroSection from "../components/IntroSection/IntroSection";
 import RecursosGrid from "../components/RecursosGrid/RecursosGrid";
 import ImageBanner from "../components/ImageBanner/ImageBanner";
 import Footer from "../components/Footer/Footer";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Recursos() {
+  usePageTitle("Recursos");
   return (
     <main>
 

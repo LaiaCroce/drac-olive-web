@@ -3,8 +3,10 @@ import IntroSection from "../components/IntroSection/IntroSection";
 import GalleryGrid from "../components/GalleryGrid/GalleryGrid";
 import ImageBanner from "../components/ImageBanner/ImageBanner";
 import Footer from "../components/Footer/Footer";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Galeria(){
+  usePageTitle("Galeria");
 
     return(
 

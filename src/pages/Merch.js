@@ -3,8 +3,10 @@ import IntroSection from "../components/IntroSection/IntroSection";
 import MerchGrid from "../components/MerchGrid/MerchGrid";
 import ImageBanner from "../components/ImageBanner/ImageBanner";
 import Footer from "../components/Footer/Footer";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Merch() {
+  usePageTitle("Merch");
   return (
     <main>
       <Hero

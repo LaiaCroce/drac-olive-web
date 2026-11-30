@@ -4,8 +4,10 @@ import StorySection from "../components/StorySection/StorySection";
 import FinalCTA from "../components/FinalCTA/FinalCTA";
 import Footer from "../components/Footer/Footer";
 import StatsSection from "../components/Home/StatsSection";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Home() {
+  usePageTitle();
   return (
     <>
       <Hero

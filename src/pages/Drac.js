@@ -5,8 +5,10 @@ import ImageBanner from "../components/ImageBanner/ImageBanner";
 import Footer from "../components/Footer/Footer";
 
 import "./Drac.css";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Drac() {
+  usePageTitle("El Drac");
   return (
     <main>
 

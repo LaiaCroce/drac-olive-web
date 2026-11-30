@@ -4,8 +4,10 @@ import { auth } from "../services/firebase";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "./AdminLogin.css";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function AdminLogin() {
+  usePageTitle("Admin");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

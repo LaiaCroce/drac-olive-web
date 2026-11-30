@@ -3,8 +3,10 @@ import IntroSection from "../components/IntroSection/IntroSection";
 import FeatureSection from "../components/FeatureSection/FeatureSection";
 import ImageBanner from "../components/ImageBanner/ImageBanner";
 import Footer from "../components/Footer/Footer";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Piro() {
+  usePageTitle("Piro");
   return (
     <main>
       <Hero

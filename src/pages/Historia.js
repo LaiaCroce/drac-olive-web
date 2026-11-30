@@ -2,6 +2,7 @@ import Hero from "../components/Hero/Hero";
 import Timeline from "../components/Timeline/Timeline";
 import ImageBanner from "../components/ImageBanner/ImageBanner";
 import Footer from "../components/Footer/Footer";
+import usePageTitle from "../hooks/usePageTitle";
 
 const provisionalHistory = [
   {
@@ -31,6 +32,7 @@ const provisionalHistory = [
 ];
 
 export default function Historia() {
+  usePageTitle("Història");
   return (
     <main>
       <Hero

@@ -11,8 +11,10 @@ import {
 import Hero from "../components/Hero/Hero";
 import Footer from "../components/Footer/Footer";
 import "./Contacte.css";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Contacte() {
+  usePageTitle("Contacte");
   const handleSubmit = (event) => {
     event.preventDefault();
 

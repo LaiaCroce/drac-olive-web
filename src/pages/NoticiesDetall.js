@@ -4,6 +4,7 @@ import Hero from "../components/Hero/Hero";
 import Footer from "../components/Footer/Footer";
 
 import news from "../data/news";
+import usePageTitle from "../hooks/usePageTitle";
 
 import "./NoticiesDetall.css";
 
@@ -11,6 +12,8 @@ export default function NoticiaDetall() {
   const { slug } = useParams();
 
   const article = news.find((item) => item.slug === slug);
+
+  usePageTitle(article ? article.title : "Notícia no trobada");
 
   if (!article) {
     return (

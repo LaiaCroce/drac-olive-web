@@ -1,5 +1,6 @@
 import AdminHeader from "./AdminHeader";
 import "./AdminLayout.css";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function AdminLayout({
   title,
@@ -7,6 +8,8 @@ export default function AdminLayout({
   children,
   showBackButton = true,
 }) {
+  usePageTitle(`${title} · Admin`);
+
   return (
     <main className="admin-layout">
       <AdminHeader showBackButton={showBackButton} />

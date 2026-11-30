@@ -2,8 +2,10 @@ import Hero from "../components/Hero/Hero";
 import FeatureSection from "../components/FeatureSection/FeatureSection";
 import FinalCTA from "../components/FinalCTA/FinalCTA";
 import Footer from "../components/Footer/Footer";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function QuiSom() {
+  usePageTitle("Qui som");
   return (
     <main>
       <Hero

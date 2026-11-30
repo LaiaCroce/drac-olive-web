@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import "./AdminDashboard.css";
 import AdminHeader from "../components/Admin/AdminHeader";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function AdminDashboard() {
+  usePageTitle("Admin");
   return (
     <main className="admin-dashboard">
       <AdminHeader />
