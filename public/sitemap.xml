@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Llista de pàgines públiques per als cercadors (Google Search Console).
+  Si canvia el domini, substitueix https://drac-olive-web.vercel.app
+  aquí, a robots.txt i a l'og:image d'index.html. Les seccions amagades
+  (Notícies, Merch) no hi són: afegeix-les quan es tornin a activar
+  a src/config/seccions.js.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://drac-olive-web.vercel.app/</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/colla</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/colla/piro</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/colla/fogosons</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/historia</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/drac</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/events</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/galeria</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/recursos</loc></url>
+  <url><loc>https://drac-olive-web.vercel.app/contacte</loc></url>
+</urlset>

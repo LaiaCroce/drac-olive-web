@@ -11,7 +11,8 @@
     />
 
     <!-- Previsualització en xarxes socials i WhatsApp -->
-    <!-- Quan hi hagi domini, posa l'adreça completa a og:image (p. ex. https://dracolive.cat/imatges/hero/drac-1.jpg) -->
+    <!-- og:image ha de ser una adreça completa (WhatsApp i Facebook no entenen les relatives).
+         Si canvia el domini, actualitza-la aquí, a public/sitemap.xml i a public/robots.txt. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ca_ES" />
     <meta property="og:site_name" content="Drac Olivé" />
@@ -20,7 +21,7 @@
       property="og:description"
       content="Foc, tradició i cultura popular des del 2004. Consulta l'agenda de sortides, coneix la colla i contacta'ns."
     />
-    <meta property="og:image" content="%PUBLIC_URL%/imatges/hero/drac-1.jpg" />
+    <meta property="og:image" content="https://drac-olive-web.vercel.app/imatges/hero/drac-1.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
