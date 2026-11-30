@@ -14,6 +14,10 @@
   --text: #f5f5f5;
   --text-soft: #bdbdbd;
 
+  /* Tipografia: Anton per als títols, Montserrat per a la resta */
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-text: "Montserrat", Arial, sans-serif;
+
   /* Layout */
   --container-width: 1200px;
   --content-width: 720px;

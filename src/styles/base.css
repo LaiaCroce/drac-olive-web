@@ -10,7 +10,21 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-text);
+}
+
+/* Títols amb Anton. Només té un gruix (400): sense font-synthesis,
+   el navegador l'engruixiria artificialment on els components
+   demanen font-weight 700/800 o bold. */
+h1,
+h2,
+h3,
+.image-banner__quote,
+.stat-card__number,
+.next-event-date strong,
+.event-date__day {
+  font-family: var(--font-display);
+  font-synthesis: none;
 }
 
 a {
