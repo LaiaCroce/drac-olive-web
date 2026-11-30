@@ -1,0 +1,56 @@
+/* Espai al final de la pàgina perquè la franja no tapi el peu */
+.demo-banner__spacer {
+  height: 64px;
+}
+
+.demo-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+
+  padding: 12px max(16px, env(safe-area-inset-right, 0px))
+    calc(12px + env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+
+  background: var(--yellow);
+  color: #140800;
+
+  font-size: 0.9rem;
+  text-align: center;
+
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.demo-banner p {
+  margin: 0;
+}
+
+.demo-banner button {
+  min-height: 36px;
+  padding: 0 16px;
+
+  border: 1.5px solid #140800;
+  border-radius: 999px;
+  background: transparent;
+
+  color: #140800;
+  font-weight: 700;
+}
+
+.demo-banner button:hover {
+  background: #140800;
+  color: var(--yellow);
+}
+
+.demo-banner button:focus-visible {
+  outline: 2px solid #140800;
+  outline-offset: 2px;
+}

@@ -12,6 +12,7 @@ import "./App.css";
 
 import Navbar from "./components/Navbar/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
+import DemoBanner from "./components/DemoBanner/DemoBanner";
 
 import Home from "./pages/Home";
 import QuiSom from "./pages/QuiSom";
@@ -135,6 +136,7 @@ function Layout() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
+      {!isAdminPage && <DemoBanner />}
     </>
   );
 }
