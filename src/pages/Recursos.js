@@ -6,7 +6,10 @@ import Footer from "../components/Footer/Footer";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Recursos() {
-  usePageTitle("Recursos");
+  usePageTitle(
+    "Recursos",
+    "Recursos didàctics del Drac Olivé per a escoles i famílies: fitxes, dibuixos i materials per conèixer el bestiari i la cultura popular."
+  );
   return (
     <main>
 

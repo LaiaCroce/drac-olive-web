@@ -8,7 +8,10 @@ import "./Drac.css";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Drac() {
-  usePageTitle("El Drac");
+  usePageTitle(
+    "El Drac",
+    "El Drac Olivé, la bèstia de foc d'Olesa de Montserrat: com va néixer, com és i per què s'ha convertit en un símbol del poble."
+  );
   return (
     <main>
 

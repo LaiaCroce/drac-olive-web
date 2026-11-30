@@ -6,7 +6,10 @@ import Footer from "../components/Footer/Footer";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Galeria(){
-  usePageTitle("Galeria");
+  usePageTitle(
+    "Galeria",
+    "Fotografies del Drac Olivé i la seva colla en correfocs, cercaviles i actuacions a Olesa de Montserrat."
+  );
 
     return(
 

@@ -32,7 +32,10 @@ const provisionalHistory = [
 ];
 
 export default function Historia() {
-  usePageTitle("Història");
+  usePageTitle(
+    "Història",
+    "Més de vint anys de foc, música i cultura popular a Olesa de Montserrat: la història del Drac Olivé i de la seva colla."
+  );
   return (
     <main>
       <Hero

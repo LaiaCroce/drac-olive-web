@@ -10,7 +10,10 @@ import "./Fogosons.css";
 const instagramFogosons = XARXES.find((x) => x.id === "instagram-fogosons");
 
 export default function Fogosons() {
-  usePageTitle("Fogosons");
+  usePageTitle(
+    "Fogosons",
+    "Fogosons, la batucada del Drac Olivé: ritme, percussió i energia per acompanyar cada sortida. Contracta-la per a la teva festa."
+  );
   return (
     <main className="theme-fogosons">
       <Hero

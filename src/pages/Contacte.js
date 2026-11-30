@@ -12,7 +12,10 @@ import "./Contacte.css";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Contacte() {
-  usePageTitle("Contacte");
+  usePageTitle(
+    "Contacte",
+    "Uneix-te al Drac Olivé o contracta'ns per a correfocs, cercaviles i batucada. Contacta amb la colla de foc d'Olesa de Montserrat."
+  );
   const handleSubmit = (event) => {
     event.preventDefault();
 

@@ -7,7 +7,10 @@ import usePageTitle from "../hooks/usePageTitle";
 
 // Pàgina "Qui som" (ruta /colla): la colla i les seves dues seccions.
 export default function QuiSom() {
-  usePageTitle("Qui som");
+  usePageTitle(
+    "Qui som",
+    "Coneix el Drac Olivé, colla de cultura popular d'Olesa de Montserrat de més de trenta persones, amb la secció de foc Piro i la batucada Fogosons."
+  );
   return (
     <main>
       <Hero

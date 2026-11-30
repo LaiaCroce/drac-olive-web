@@ -24,7 +24,10 @@ function formatEventDate(date) {
 }
 
 export default function Events() {
-  usePageTitle("Agenda");
+  usePageTitle(
+    "Agenda",
+    "Properes sortides del Drac Olivé: correfocs, cercaviles i actuacions de la colla de foc d'Olesa de Montserrat."
+  );
 
   const [events, setEvents] = useState([]);
   const [status, setStatus] = useState("loading");

@@ -6,7 +6,10 @@ import Footer from "../components/Footer/Footer";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Piro() {
-  usePageTitle("Piro");
+  usePageTitle(
+    "Piro",
+    "Piro és la secció de foc del Drac Olivé: la preparació, la seguretat i els correfocs de la bèstia d'Olesa de Montserrat."
+  );
   return (
     <main>
       <Hero
