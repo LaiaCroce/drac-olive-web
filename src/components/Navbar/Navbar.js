@@ -64,15 +64,6 @@ function Navbar() {
         className={`navbar-center ${isMenuOpen ? "navbar-center--open" : ""}`}
       >
         <div className="navbar-links">
-          <NavLink to="/qui-som" onClick={closeMenu}>
-            Qui som
-          </NavLink>
-          <NavLink to="/historia" onClick={closeMenu}>
-            Història
-          </NavLink>
-          <NavLink to="/drac" onClick={closeMenu}>
-            El Drac
-          </NavLink>
           <div className="navbar-dropdown">
             <NavLink
               to="/colla"
@@ -81,7 +72,7 @@ function Navbar() {
               }`}
               onClick={closeMenu}
             >
-              La colla
+              Qui som
               <span className="navbar-dropdown-arrow" aria-hidden="true">
                 ▾
               </span>
@@ -95,6 +86,12 @@ function Navbar() {
               </NavLink>
             </div>
           </div>
+          <NavLink to="/historia" onClick={closeMenu}>
+            Història
+          </NavLink>
+          <NavLink to="/drac" onClick={closeMenu}>
+            El Drac
+          </NavLink>
           <NavLink to="/events" onClick={closeMenu}>
             Agenda
           </NavLink>

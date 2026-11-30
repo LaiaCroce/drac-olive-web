@@ -13,7 +13,7 @@ function Footer() {
             <p className="footer__heading">Navegació</p>
 
             <nav className="footer__links" aria-label="Navegació del peu">
-              <Link to="/qui-som">Qui som</Link>
+              <Link to="/colla">Qui som</Link>
               <Link to="/historia">Història</Link>
               <Link to="/events">Agenda</Link>
               <Link to="/galeria">Galeria</Link>

@@ -21,7 +21,7 @@ export default function Home() {
         description="Colla de foc d’Olesa de Montserrat. Cultura popular, bèstia i comunitat."
         primaryButton={{
           label: "Qui som",
-          link: "/qui-som",
+          link: "/colla",
         }}
         secondaryButton={{
           label: "La nostra història",
