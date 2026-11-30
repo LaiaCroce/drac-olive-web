@@ -80,7 +80,7 @@
 }
 
 .button-secondary:hover {
-  background: rgba(51, 136, 44, 0.14);
+  background: rgba(var(--tint), 0.14);
 
   transform: translateY(-2px);
 }

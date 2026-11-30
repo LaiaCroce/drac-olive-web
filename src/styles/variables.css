@@ -5,6 +5,14 @@
   --yellow: #ffd248;
   --orange: #f78817;
 
+  /* Tints dels fons (en R, G, B per fer servir amb rgba(var(--tint), 0.1)).
+     Els temes, com el de Fogosons, els canvien per tenyir-ho tot alhora. */
+  --tint: 51, 136, 44;
+  --tint-light: 59, 177, 52;
+
+  /* Vermell del logo de Fogosons (color de suport de la seva pàgina) */
+  --fogosons-red: #e94420;
+
   /* Fons i vores */
   --bg: #050505;
   --bg-soft: #101010;
