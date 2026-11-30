@@ -30,7 +30,7 @@ export default function Fogosons() {
         description="La secció musical del Drac Olivé. Ritme, percussió i energia per acompanyar cada sortida."
         primaryButton={{
           label: "Contracta Fogosons",
-          link: "/contacte",
+          link: "/contacte?motiu=contracta&actuacio=batucada",
         }}
         secondaryButton={
           instagramFogosons && {
