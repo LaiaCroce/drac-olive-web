@@ -2,6 +2,29 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Hero.css";
 
+// Botó del Hero: les adreces externes (http...) s'obren en una pestanya nova,
+// les de la web fan servir el router.
+function HeroButton({ button, className }) {
+  if (/^https?:\/\//.test(button.link)) {
+    return (
+      <a
+        href={button.link}
+        className={className}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {button.label}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={button.link} className={className}>
+      {button.label}
+    </Link>
+  );
+}
+
 export default function Hero({
   kicker,
   title,
@@ -70,21 +93,14 @@ export default function Hero({
         {(primaryButton || secondaryButton) && (
           <div className="hero-buttons">
             {primaryButton && (
-              <Link
-                to={primaryButton.link}
-                className="button-primary"
-              >
-                {primaryButton.label}
-              </Link>
+              <HeroButton button={primaryButton} className="button-primary" />
             )}
 
             {secondaryButton && (
-              <Link
-                to={secondaryButton.link}
+              <HeroButton
+                button={secondaryButton}
                 className="button-secondary"
-              >
-                {secondaryButton.label}
-              </Link>
+              />
             )}
           </div>
         )}

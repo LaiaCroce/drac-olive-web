@@ -44,6 +44,31 @@
     );
 }
 
+/* Logo decoratiu darrere del text (mateixa capa que l'overlay) */
+.image-banner__watermark {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -4%;
+
+  width: auto;
+  height: 120%;
+  max-width: none;
+
+  opacity: 0.12;
+  pointer-events: none;
+
+  transform: translateY(-50%) rotate(-8deg);
+}
+
+@media (max-width: 700px) {
+  .image-banner__watermark {
+    right: -30%;
+    height: 90%;
+    opacity: 0.09;
+  }
+}
+
 .image-banner__content {
   width: min(
     calc(100% - (var(--page-padding) * 2)),

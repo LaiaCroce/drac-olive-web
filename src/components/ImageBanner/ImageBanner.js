@@ -7,6 +7,7 @@ export default function ImageBanner({
   quote,
   text,
   align = "center",
+  watermark,
 }) {
   const bannerStyle = image
     ? {
@@ -21,6 +22,16 @@ export default function ImageBanner({
       aria-label={imageAlt || undefined}
     >
       <div className="image-banner__overlay" />
+
+      {watermark && (
+        <img
+          src={watermark}
+          alt=""
+          aria-hidden="true"
+          className="image-banner__watermark"
+          loading="lazy"
+        />
+      )}
 
       <div className="container image-banner__content">
         {eyebrow && (
