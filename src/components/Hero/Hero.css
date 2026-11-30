@@ -232,31 +232,58 @@
 
   display: flex;
 
-  gap: 10px;
+  gap: 2px;
 
   transform: translateX(-50%);
 }
 
+/* El botó fa 24×24 (mida mínima per tocar amb el dit);
+   el punt que es veu es dibuixa a dins amb ::before */
 .hero-carousel__dot {
+  display: grid;
+  place-items: center;
+
+  width: 24px;
+  height: 24px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: width 0.3s;
+}
+
+.hero-carousel__dot::before {
+  content: "";
+
   width: 10px;
   height: 10px;
 
-  border: none;
   border-radius: 50%;
 
   background: rgba(255, 255, 255, 0.5);
-
-  cursor: pointer;
 
   transition: 0.3s;
 }
 
 .hero-carousel__dot--active {
+  width: 40px;
+}
+
+.hero-carousel__dot--active::before {
   width: 34px;
 
   border-radius: 30px;
 
   background: var(--green-light);
+}
+
+.hero-carousel__dot:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+  border-radius: 12px;
 }
 
 /* ===========================
