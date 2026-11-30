@@ -1,5 +1,11 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import SECCIONS from "./config/seccions";
 import "./App.css";
@@ -10,7 +16,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import QuiSom from "./pages/QuiSom";
 import Historia from "./pages/Historia";
-import Colla from "./pages/Colla";
 import Piro from "./pages/Piro";
 import Fogosons from "./pages/Fogosons";
 import Events from "./pages/Events";
@@ -49,9 +54,10 @@ function Layout() {
         <Routes>
           {/* WEB PÚBLICA */}
           <Route path="/" element={<Home />} />
-          <Route path="/qui-som" element={<QuiSom />} />
+          <Route path="/colla" element={<QuiSom />} />
+          {/* Adreça antiga de Qui som: redirigeix a la pàgina nova */}
+          <Route path="/qui-som" element={<Navigate to="/colla" replace />} />
           <Route path="/historia" element={<Historia />} />
-          <Route path="/colla" element={<Colla />} />
           <Route path="/colla/piro" element={<Piro />} />
           <Route path="/colla/fogosons" element={<Fogosons />} />
           <Route path="/events" element={<Events />} />
