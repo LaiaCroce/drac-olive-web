@@ -5,6 +5,8 @@ const SECCIONS = {
   noticies: false,
   merch: false,
   collaboradors: false,
+  // Només la gestió de la galeria a l'admin; la Galeria pública es mostra.
+  adminGaleria: false,
 };
 
 export default SECCIONS;

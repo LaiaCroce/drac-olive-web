@@ -84,14 +84,16 @@ function Layout() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/admin/galeria"
-            element={
-              <ProtectedRoute>
-                <AdminGallery />
-              </ProtectedRoute>
-            }
-          />
+          {SECCIONS.adminGaleria && (
+            <Route
+              path="/admin/galeria"
+              element={
+                <ProtectedRoute>
+                  <AdminGallery />
+                </ProtectedRoute>
+              }
+            />
+          )}
           {SECCIONS.noticies && (
             <Route
               path="/admin/noticies"

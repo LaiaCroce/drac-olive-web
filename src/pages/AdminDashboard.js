@@ -22,10 +22,12 @@ export default function AdminDashboard() {
           <p>Crear, editar i eliminar esdeveniments.</p>
         </Link>
 
-        <Link to="/admin/galeria" className="admin-dashboard-card">
-          <h2>Galeria</h2>
-          <p>Gestionar fotografies i moments destacats.</p>
-        </Link>
+        {SECCIONS.adminGaleria && (
+          <Link to="/admin/galeria" className="admin-dashboard-card">
+            <h2>Galeria</h2>
+            <p>Gestionar fotografies i moments destacats.</p>
+          </Link>
+        )}
 
         {SECCIONS.noticies && (
           <Link to="/admin/noticies" className="admin-dashboard-card">
