@@ -31,15 +31,36 @@
   border-right: 1px solid var(--border);
 }
 
-.event-date small {
-  color: var(--text-soft);
-  font-size: 1rem;
+.event-date {
+  text-align: center;
 }
 
-.event-date span {
+.event-date__weekday {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.event-date__day {
   color: var(--yellow);
-  font-size: 1.4rem;
-  font-weight: bold;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.event-date__month {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.event-date__time {
+  margin-top: 8px;
+  color: var(--text-soft);
+  font-size: 1rem;
 }
 
 .event-content h2 {
@@ -53,8 +74,18 @@
   line-height: 1.6;
 }
 
-.event-content strong {
+.event-content .event-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
   color: var(--text);
+  font-weight: 700;
+}
+
+.event-place svg {
+  flex-shrink: 0;
+  color: var(--green-light);
 }
 
 .events-empty {
@@ -79,5 +110,16 @@
     border-right: none;
     border-bottom: 1px solid var(--border);
     padding-bottom: 20px;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+
+  .event-date__day {
+    font-size: 2.4rem;
+  }
+
+  .event-date__time {
+    flex-basis: 100%;
+    margin-top: 0;
   }
 }
