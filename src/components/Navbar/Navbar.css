@@ -552,10 +552,15 @@
   transform: none;
 }
 
+/* Anul·la, en mòbil, la regla d'escriptori d'aquests estats, que mostra
+   el submenú i el desplaça -50% per centrar-lo sota "Qui som": aquí
+   el submenú forma part de la llista i el desplaçament el treia de la
+   pantalla quan s'hi passava el dit. */
 .navbar-dropdown:hover .navbar-dropdown-menu,
 .navbar-dropdown:focus-within .navbar-dropdown-menu,
 .navbar-dropdown--open .navbar-dropdown-menu {
   visibility: inherit;
+  transform: none;
 }
 
 .navbar-dropdown-menu a {
