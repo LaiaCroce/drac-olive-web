@@ -1,70 +1,94 @@
-# Getting Started with Create React App
+# Web del Drac Olivé
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Web de la colla de bèstia de foc **Drac Olivé** d'Olesa de Montserrat: qui som, la història, el Drac, les seccions Piro i Fogosons, l'agenda de sortides, la galeria, els recursos didàctics i el contacte.
 
-## Available Scripts
+- Web: https://drac-olive-web.vercel.app
+- Projecte voluntari mantingut per [@LaiaCroce](https://github.com/LaiaCroce).
+- Tot el que fa servir és gratuït (Vercel Hobby, pla gratuït de Firebase).
 
-In the project directory, you can run:
+## Tecnologia
 
-### `npm start`
+| Part | Què fem servir |
+|---|---|
+| Interfície | React 19 amb Create React App, `react-router-dom` 7, `react-icons` |
+| Dades | Firebase Firestore (només l'agenda) i Firebase Auth (accés d'admin) |
+| Estils | CSS propi amb variables a `src/styles/variables.css` |
+| Tipografia | Anton (títols) i Montserrat (text), instal·lades amb `@fontsource` |
+| Publicació | Vercel, automàticament a cada `push` a `main` |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Les fotos, els logos i els fitxers descarregables van **dins del repo** (`public/`), no a Firebase Storage, perquè Storage demana el pla de pagament.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Posar-la en marxa
 
-### `npm test`
+Cal tenir Node.js instal·lat.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install      # només la primera vegada
+npm start        # obre la web a http://localhost:3000
+```
 
-### `npm run build`
+Abans de pujar canvis, comprova que compila igual que a Vercel (on els avisos fan fallar la publicació):
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+CI=true npm run build
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Com s'organitza
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Carpeta o fitxer | Què hi ha |
+|---|---|
+| `src/pages/` | Una pàgina per ruta (Inici, Qui som, Història, El Drac, Piro, Fogosons, Agenda…) i l'admin |
+| `src/components/` | Peces reutilitzables: `Hero`, `FeatureSection`, `ImageBanner`, `Navbar`, `Footer`… |
+| `src/data/` | Dades editables a mà: `xarxes.js` (xarxes socials) i `recursos.js` (descàrregues) |
+| `src/config/seccions.js` | Interruptors per mostrar o amagar seccions (Notícies, Merch, Col·laboradors…) |
+| `src/styles/variables.css` | Colors oficials, tipografies, mides i espais |
+| `src/hooks/usePageTitle.js` | Títol i descripció de cada pàgina per a la pestanya i Google |
+| `public/imatges/` | Fotos i logos |
+| `public/descarregues/` | Fitxers dels recursos (PDF, imatges) |
+| `firestore.rules` | Regles de seguretat de Firestore |
+| `vercel.json` | Fa que les rutes funcionin en recarregar la pàgina |
 
-### `npm run eject`
+## Tasques habituals
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Afegir una sortida a l'agenda
+Entra a `/admin` amb un compte d'administrador i ves a **Agenda**. No cal tocar codi.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Donar accés d'administrador a algú
+1. A la consola de Firebase → **Authentication**, crea-li un usuari (correu i contrasenya) i copia'n l'**UID**.
+2. A **Firestore**, crea un document a la col·lecció `admins` amb aquest UID com a identificador (pot estar buit).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Sense aquest document, la persona pot entrar a `/admin` però no pot desar res: les regles de `firestore.rules` ho impedeixen.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Afegir un recurs descarregable
+1. Desa el fitxer a `public/descarregues/` amb un nom en minúscules, sense espais ni accents (`fitxa-del-drac.pdf`).
+2. A `src/data/recursos.js`, posa `fitxer: "/descarregues/fitxa-del-drac.pdf"` al recurs que toqui. Les instruccions completes són a dalt de tot del fitxer.
 
-## Learn More
+### Afegir o canviar fotos
+Desa-les a `public/imatges/`. Abans, **comprimeix-les** (millor menys de 400 KB i uns 1600 px de costat llarg) i **treu-los les dades de GPS**: les fotos fetes amb el mòbil guarden on es van fer. Al Mac es pot fer amb:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+sips --resampleWidth 1600 -s format bmp foto.jpg --out tmp.bmp
+sips -s format jpeg -s formatOptions 70 tmp.bmp --out foto-web.jpg
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Canviar una xarxa social
+Edita `src/data/xarxes.js`. El menú i la pàgina de Contacte la llegeixen d'allà.
 
-### Code Splitting
+### Tornar a mostrar Notícies, Merch o Col·laboradors
+Posa-la a `true` a `src/config/seccions.js`. Afegeix-ne també l'adreça a `public/sitemap.xml`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Colors i tipografia
+Tot és a `src/styles/variables.css`. La pàgina de Fogosons canvia els colors amb el seu propi tema a `src/pages/Fogosons.css` (taronja i vermell del seu logo).
 
-### Analyzing the Bundle Size
+### Canviar de domini
+Substitueix `https://drac-olive-web.vercel.app` a `public/index.html` (`og:image`), `public/sitemap.xml` i `public/robots.txt`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Firebase i seguretat
 
-### Making a Progressive Web App
+- La configuració de Firebase (`src/services/firebase.js`) és pública: en una web sempre ho és. La seguretat la donen les **regles de Firestore**.
+- Si canvies `firestore.rules`, enganxa-les a la consola de Firebase → **Firestore** → **Regles** → **Publica**. No es publiquen soles amb el `push`.
+- Ara mateix només l'agenda fa servir Firestore. La resta del contingut és dins del codi.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Commits
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Missatges en català, curts i en present, que expliquin què canvia i per què. Per exemple: «Comprimeix la foto de la colla i li treu les dades de GPS».
