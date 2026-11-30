@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
+import SECCIONS from "./config/seccions";
 import "./App.css";
 
 import Navbar from "./components/Navbar/Navbar";
@@ -55,10 +56,14 @@ function Layout() {
           <Route path="/colla/fogosons" element={<Fogosons />} />
           <Route path="/events" element={<Events />} />
           <Route path="/galeria" element={<Gallery />} />
-          <Route path="/merch" element={<Merch />} />
+          {SECCIONS.merch && <Route path="/merch" element={<Merch />} />}
           <Route path="/contacte" element={<Contacte />} />
-          <Route path="/noticies" element={<Noticies />} />
-          <Route path="/noticies/:slug" element={<NoticiaDetall />} />
+          {SECCIONS.noticies && (
+            <>
+              <Route path="/noticies" element={<Noticies />} />
+              <Route path="/noticies/:slug" element={<NoticiaDetall />} />
+            </>
+          )}
           <Route path="/drac" element={<Drac />} />
           <Route path="/recursos" element={<Recursos />} />
           {/* ADMIN */}
@@ -87,30 +92,36 @@ function Layout() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/admin/noticies"
-            element={
-              <ProtectedRoute>
-                <AdminNews />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/collaboradors"
-            element={
-              <ProtectedRoute>
-                <AdminCollaborators />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/merch"
-            element={
-              <ProtectedRoute>
-                <AdminMerch />
-              </ProtectedRoute>
-            }
-          />
+          {SECCIONS.noticies && (
+            <Route
+              path="/admin/noticies"
+              element={
+                <ProtectedRoute>
+                  <AdminNews />
+                </ProtectedRoute>
+              }
+            />
+          )}
+          {SECCIONS.collaboradors && (
+            <Route
+              path="/admin/collaboradors"
+              element={
+                <ProtectedRoute>
+                  <AdminCollaborators />
+                </ProtectedRoute>
+              }
+            />
+          )}
+          {SECCIONS.merch && (
+            <Route
+              path="/admin/merch"
+              element={
+                <ProtectedRoute>
+                  <AdminMerch />
+                </ProtectedRoute>
+              }
+            />
+          )}
 
           {/* QUALSEVOL ALTRA ADREÇA */}
           <Route path="*" element={<NotFound />} />

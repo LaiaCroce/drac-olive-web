@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import SECCIONS from "../../config/seccions";
 import "./Footer.css";
 
 function Footer() {
@@ -25,8 +26,8 @@ function Footer() {
             <nav className="footer__links" aria-label="Seccions de la colla">
               <Link to="/colla/piro">Piro</Link>
               <Link to="/colla/fogosons">Fogosons</Link>
-              <Link to="/merch">Merchandising</Link>
-              <Link to="/noticies">Notícies</Link>
+              {SECCIONS.merch && <Link to="/merch">Merchandising</Link>}
+              {SECCIONS.noticies && <Link to="/noticies">Notícies</Link>}
             </nav>
           </section>
 

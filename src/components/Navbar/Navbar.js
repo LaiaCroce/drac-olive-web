@@ -5,6 +5,7 @@ import {
   FaTiktok,
   FaYoutube,
 } from "react-icons/fa";
+import SECCIONS from "../../config/seccions";
 import "./Navbar.css";
 
 function Navbar() {
@@ -104,12 +105,16 @@ function Navbar() {
           <NavLink to="/galeria" onClick={closeMenu}>
             Galeria
           </NavLink>
-          <NavLink to="/merch" onClick={closeMenu}>
-            Merchan
-          </NavLink>
-          <NavLink to="/noticies" onClick={closeMenu}>
-            Notícies
-          </NavLink>
+          {SECCIONS.merch && (
+            <NavLink to="/merch" onClick={closeMenu}>
+              Merchan
+            </NavLink>
+          )}
+          {SECCIONS.noticies && (
+            <NavLink to="/noticies" onClick={closeMenu}>
+              Notícies
+            </NavLink>
+          )}
           <NavLink to="/recursos" onClick={closeMenu}>
             Recursos
           </NavLink>
