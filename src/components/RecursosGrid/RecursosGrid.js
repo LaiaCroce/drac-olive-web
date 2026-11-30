@@ -1,76 +1,72 @@
+import {
+  FaFilePdf,
+  FaImage,
+  FaYoutube,
+  FaLink,
+  FaDownload,
+  FaExternalLinkAlt,
+} from "react-icons/fa";
+
+import RECURSOS from "../../data/recursos";
 import "./RecursosGrid.css";
 
-const resources = [
-  {
-    id: 1,
-    icon: "📄",
-    title: "Fitxa del Drac",
-    description: "Informació tècnica completa del Drac Olivé.",
-    button: "Descarregar",
-  },
-  {
-    id: 2,
-    icon: "🎨",
-    title: "Dibuixos per pintar",
-    description: "Recull de dibuixos del Drac per als més petits.",
-    button: "Veure",
-  },
-  {
-    id: 3,
-    icon: "📚",
-    title: "Conte del Drac",
-    description: "La història del Drac Olivé explicada als infants.",
-    button: "Llegir",
-  },
-  {
-    id: 4,
-    icon: "🏫",
-    title: "Material per escoles",
-    description: "Recursos educatius per treballar el bestiari.",
-    button: "Properament",
-  },
-  {
-    id: 5,
-    icon: "🎥",
-    title: "Vídeos",
-    description: "Recull de vídeos de les nostres actuacions.",
-    button: "Veure",
-  },
-  {
-    id: 6,
-    icon: "⬇️",
-    title: "Documents",
-    description: "Altres documents descarregables de la colla.",
-    button: "Descarregar",
-  },
-];
+// Com es mostra i s'obre cada tipus de recurs
+const TIPUS = {
+  pdf: { Icona: FaFilePdf, etiqueta: "PDF", accio: "Obrir el PDF", descarrega: false },
+  imatge: { Icona: FaImage, etiqueta: "Imatge", accio: "Descarregar", descarrega: true },
+  video: { Icona: FaYoutube, etiqueta: "Vídeo", accio: "Veure els vídeos", descarrega: false },
+  enllac: { Icona: FaLink, etiqueta: "Enllaç", accio: "Obrir l'enllaç", descarrega: false },
+};
+
+function ResourceAction({ recurs, tipus }) {
+  if (!recurs.fitxer) {
+    return <span className="resource-card__soon">Properament</span>;
+  }
+
+  const AccioIcona = tipus.descarrega ? FaDownload : FaExternalLinkAlt;
+
+  return (
+    <a
+      href={recurs.fitxer}
+      className="button-secondary resource-card__action"
+      {...(tipus.descarrega
+        ? { download: "" }
+        : { target: "_blank", rel: "noreferrer" })}
+    >
+      <AccioIcona aria-hidden="true" />
+      {tipus.accio}
+    </a>
+  );
+}
 
 export default function RecursosGrid() {
   return (
     <section className="resources-grid">
       <div className="container">
-
         <div className="resources-grid__cards">
-          {resources.map((resource) => (
-            <article
-              key={resource.id}
-              className="resource-card"
-            >
-              <div className="resource-card__icon">
-                {resource.icon}
-              </div>
+          {RECURSOS.map((recurs) => {
+            const tipus = TIPUS[recurs.tipus] || TIPUS.enllac;
+            const { Icona } = tipus;
 
-              <h3>{resource.title}</h3>
+            return (
+              <article key={recurs.id} className="resource-card">
+                <div className="resource-card__icon">
+                  <Icona aria-hidden="true" />
+                </div>
 
-              <p>{resource.description}</p>
+                <h3>{recurs.titol}</h3>
 
-              <button type="button" className="button-secondary">
-                {resource.button}
-              </button>
-            </article>
-          ))}
+                <p>{recurs.descripcio}</p>
+
+                <p className="resource-card__meta">
+                  {recurs.mida ? `${tipus.etiqueta} · ${recurs.mida}` : tipus.etiqueta}
+                </p>
+
+                <ResourceAction recurs={recurs} tipus={tipus} />
+              </article>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );
