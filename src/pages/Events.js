@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getUpcomingEvents } from "../services/events";
+import Hero from "../components/Hero/Hero";
 import Footer from "../components/Footer/Footer";
 import "./Events.css";
 import usePageTitle from "../hooks/usePageTitle";
@@ -83,20 +84,22 @@ export default function Events() {
   };
 
   return (
-    <>
-      <main className="events-page">
-        <section className="events-hero">
-          <p>Agenda</p>
-          <h1>Properes sortides</h1>
-          <span>Consulta on podràs veure el Drac Olivé en acció.</span>
-        </section>
+    <main className="events-page">
+      <Hero
+        compact
+        kicker="Agenda"
+        title="Properes sortides"
+        description="Consulta on podràs veure el Drac Olivé en acció."
+      />
 
-        <section className="events-list" aria-busy={status === "loading"}>
-          {renderList()}
-        </section>
-      </main>
+      <section
+        className="container events-list"
+        aria-busy={status === "loading"}
+      >
+        {renderList()}
+      </section>
 
       <Footer />
-    </>
+    </main>
   );
 }
