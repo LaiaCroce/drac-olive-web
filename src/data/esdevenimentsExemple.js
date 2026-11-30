@@ -3,7 +3,8 @@ import { Timestamp } from "firebase/firestore";
 // Sortides d'exemple per veure el disseny de l'Agenda i del calendari
 // de la portada. Només es fan servir en mode demostració (?demo a
 // l'adreça); no es desen enlloc. Les dates es calculen a partir d'avui
-// perquè sempre siguin futures.
+// perquè sempre siguin futures. Mai hi ha dues sortides el mateix dia,
+// com passa a la realitat.
 
 function dinsDe(dies, hora, minuts = 0) {
   const data = new Date();
@@ -35,7 +36,7 @@ export default function esdevenimentsExemple() {
       titol: "Cercavila amb Fogosons",
       descripcio: "La batucada acompanya la cercavila de la festa del barri.",
       lloc: "Centre d'Olesa de Montserrat",
-      data: dinsDe(11, 21, 30),
+      data: dinsDe(18, 21, 30),
     },
     {
       id: "exemple-4",
