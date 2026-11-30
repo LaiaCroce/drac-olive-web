@@ -4,11 +4,13 @@ import XARXES from "./xarxes";
 // RECURSOS DE LA PÀGINA /recursos
 //
 // Per afegir un fitxer descarregable:
-//   1. Desa'l a public/recursos/ amb un nom en minúscules, sense
+//   1. Desa'l a public/descarregues/ (no es diu "recursos" perquè
+//      no xoqui amb l'adreça de la pàgina /recursos)
+//      Fes-ho amb un nom en minúscules, sense
 //      espais ni accents. Per exemple: fitxa-del-drac.pdf
 //      Millor comprimit: PDF de menys de 5 MB, imatges de menys d'1 MB.
-//   2. Posa a "fitxer" la ruta que comença per /recursos/
-//      Per exemple: fitxer: "/recursos/fitxa-del-drac.pdf"
+//   2. Posa a "fitxer" la ruta que comença per /descarregues/
+//      Per exemple: fitxer: "/descarregues/fitxa-del-drac.pdf"
 //   3. Si vols, posa la mida a "mida" (p. ex. "1,2 MB").
 //
 // tipus: "pdf"    → s'obre en una pestanya nova
