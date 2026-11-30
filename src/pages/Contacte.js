@@ -1,8 +1,5 @@
 import {
   FaEnvelope,
-  FaInstagram,
-  FaTiktok,
-  FaYoutube,
   FaFire,
   FaUsers,
   FaCalendarAlt,
@@ -10,6 +7,7 @@ import {
 
 import Hero from "../components/Hero/Hero";
 import Footer from "../components/Footer/Footer";
+import XARXES from "../data/xarxes";
 import "./Contacte.css";
 import usePageTitle from "../hooks/usePageTitle";
 
@@ -183,41 +181,12 @@ export default function Contacte() {
           </div>
 
           <div className="contact-socials">
-            <a
-              href="https://www.instagram.com/dracolive/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaInstagram aria-hidden="true" />
-              <span>Instagram Drac Olivé</span>
-            </a>
-
-            <a
-              href="https://www.instagram.com/fogosons/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaInstagram aria-hidden="true" />
-              <span>Instagram Fogosons</span>
-            </a>
-
-            <a
-              href="https://www.tiktok.com/@dracolive_"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaTiktok aria-hidden="true" />
-              <span>TikTok</span>
-            </a>
-
-            <a
-              href="https://www.youtube.com/@DracOlive2016"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaYoutube aria-hidden="true" />
-              <span>YouTube</span>
-            </a>
+            {XARXES.map(({ id, nom, url, Icona }) => (
+              <a key={id} href={url} target="_blank" rel="noreferrer">
+                <Icona aria-hidden="true" />
+                <span>{nom}</span>
+              </a>
+            ))}
           </div>
         </div>
       </section>

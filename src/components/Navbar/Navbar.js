@@ -1,11 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import {
-  FaInstagram,
-  FaTiktok,
-  FaYoutube,
-} from "react-icons/fa";
 import SECCIONS from "../../config/seccions";
+import XARXES from "../../data/xarxes";
 import "./Navbar.css";
 
 function Navbar() {
@@ -151,49 +147,19 @@ function Navbar() {
 function SocialLinks() {
   return (
     <>
-      <a
-        href="https://www.instagram.com/dracolive?igsh=bXgzZ2FpcGJmZnJt"
-        target="_blank"
-        rel="noreferrer"
-        className="social-link social-link--instagram"
-        aria-label="Instagram del Drac Olivé"
-        title="Instagram"
-      >
-        <FaInstagram />
-      </a>
-
-      <a
-        href="https://www.tiktok.com/@dracolive_?_r=1&_t=ZG-98XtKr0mj8S"
-        target="_blank"
-        rel="noreferrer"
-        className="social-link social-link--tiktok"
-        aria-label="TikTok del Drac Olivé"
-        title="TikTok"
-      >
-        <FaTiktok />
-      </a>
-
-      <a
-        href="https://www.youtube.com/@DracOlive2016"
-        target="_blank"
-        rel="noreferrer"
-        className="social-link social-link--youtube"
-        aria-label="YouTube del Drac Olivé"
-        title="YouTube"
-      >
-        <FaYoutube />
-      </a>
-
-      <a
-        href="https://www.instagram.com/fogosons?igsh=aTN3dWpnNzhrbm1k"
-        target="_blank"
-        rel="noreferrer"
-        className="social-link social-link--instagram social-link--fogosons"
-        aria-label="Instagram de Fogosons"
-        title="Instagram Fogosons"
-      >
-        <FaInstagram />
-      </a>
+      {XARXES.map(({ id, nom, ariaLabel, url, Icona, classe }) => (
+        <a
+          key={id}
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          className={`social-link ${classe}`}
+          aria-label={ariaLabel}
+          title={nom}
+        >
+          <Icona />
+        </a>
+      ))}
     </>
   );
 }
