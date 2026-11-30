@@ -1,18 +1,4 @@
-:root {
-  --bg: #050505;
-  --bg-soft: #101010;
-
-  --green-primary: #33882C;
-  --green-light: #3BB134;
-
-  --yellow: #FFD248;
-  --orange: #F78817;
-
-  --text: #F5F5F5;
-  --text-soft: #BDBDBD;
-
-  --border: #222222;
-}
+/* Els colors i la resta de variables són a variables.css */
 
 * {
   box-sizing: border-box;

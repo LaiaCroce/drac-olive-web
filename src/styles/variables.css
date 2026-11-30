@@ -1,14 +1,18 @@
 :root {
-  /* Colors */
-  --color-black: #050505;
-  --color-white: #ffffff;
-  --color-green: #33882c;
-  --color-yellow: #ffd248;
-  --color-orange: #f78817;
+  /* Colors oficials de la colla (paleta de la comissió de disseny) */
+  --green-primary: #33882c;
+  --green-light: #3bb134;
+  --yellow: #ffd248;
+  --orange: #f78817;
+
+  /* Fons i vores */
+  --bg: #050505;
+  --bg-soft: #101010;
+  --border: #222222;
 
   /* Text */
-  --text: #ffffff;
-  --text-soft: #bfbfbf;
+  --text: #f5f5f5;
+  --text-soft: #bdbdbd;
 
   /* Layout */
   --container-width: 1200px;
