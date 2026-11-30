@@ -367,3 +367,35 @@
     padding-bottom: 55px;
   }
 }
+/* ===========================
+   COMPACTE (p. ex. Agenda)
+   Menys alçada perquè el contingut
+   aparegui a la primera pantalla.
+   Doble classe per guanyar a les
+   regles de .hero--page de més amunt.
+=========================== */
+
+.hero.hero--compact {
+  min-height: auto;
+  padding-top: calc(var(--navbar-height) + 60px);
+  padding-bottom: 50px;
+}
+
+.hero--compact .hero-title {
+  font-size: clamp(3rem, 7vw, 6rem);
+}
+
+.hero--compact .hero-text {
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  .hero.hero--compact {
+    padding-top: 110px;
+    padding-bottom: 36px;
+  }
+
+  .hero--compact .hero-title {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+}

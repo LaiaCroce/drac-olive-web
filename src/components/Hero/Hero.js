@@ -9,6 +9,7 @@ export default function Hero({
   primaryButton,
   secondaryButton,
   home = false,
+  compact = false,
   images = [],
   interval = 5000,
 }) {
@@ -38,7 +39,11 @@ export default function Hero({
   };
 
   return (
-    <section className={`hero ${home ? "hero--home" : "hero--page"}`}>
+    <section
+      className={`hero ${home ? "hero--home" : "hero--page"}${
+        compact ? " hero--compact" : ""
+      }`}
+    >
       {hasCarousel && (
         <div className="hero-carousel" aria-hidden="true">
           {images.map((image, index) => (
