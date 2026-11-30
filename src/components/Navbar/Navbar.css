@@ -471,7 +471,9 @@
 
     overflow-y: auto;
 
-    background: rgba(5, 5, 5, 0.99);
+    /* Opac del tot: amb una mica de transparència, el text de la
+       pàgina es veia per sota del menú obert */
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
 
     opacity: 0;
