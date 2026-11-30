@@ -545,9 +545,17 @@
   box-shadow: none;
 
   opacity: 1;
-  visibility: visible;
+  /* Hereta del menú: amagat si el menú està tancat (si no, els enllaços
+     invisibles de Piro i Fogosons capturen els tocs a dalt de la pàgina) */
+  visibility: inherit;
 
   transform: none;
+}
+
+.navbar-dropdown:hover .navbar-dropdown-menu,
+.navbar-dropdown:focus-within .navbar-dropdown-menu,
+.navbar-dropdown--open .navbar-dropdown-menu {
+  visibility: inherit;
 }
 
 .navbar-dropdown-menu a {
