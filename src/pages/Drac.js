@@ -6,6 +6,7 @@ import Footer from "../components/Footer/Footer";
 
 import "./Drac.css";
 import usePageTitle from "../hooks/usePageTitle";
+import FITXA from "../data/drac";
 
 export default function Drac() {
   usePageTitle(
@@ -50,39 +51,15 @@ export default function Drac() {
 
           </div>
 
-          <div className="dragon-specs__grid">
-
-            <div className="dragon-spec">
-              <span>Nom</span>
-              <strong>Drac Olivé</strong>
-            </div>
-
-            <div className="dragon-spec">
-              <span>Any</span>
-              <strong>2004</strong>
-            </div>
-
-            <div className="dragon-spec">
-              <span>Constructor</span>
-              <strong>Per definir</strong>
-            </div>
-
-            <div className="dragon-spec">
-              <span>Pes</span>
-              <strong>---</strong>
-            </div>
-
-            <div className="dragon-spec">
-              <span>Alçada</span>
-              <strong>---</strong>
-            </div>
-
-            <div className="dragon-spec">
-              <span>Punts de foc</span>
-              <strong>---</strong>
-            </div>
-
-          </div>
+          {/* Dades de src/data/drac.js; les buides no es mostren */}
+          <dl className="dragon-specs__grid">
+            {FITXA.filter((item) => item.valor).map((item) => (
+              <div className="dragon-spec" key={item.dada}>
+                <dt>{item.dada}</dt>
+                <dd>{item.valor}</dd>
+              </div>
+            ))}
+          </dl>
 
         </div>
 

@@ -30,6 +30,8 @@
 
     gap:24px;
 
+    margin:0;
+
 }
 
 .dragon-spec{
@@ -44,7 +46,7 @@
 
 }
 
-.dragon-spec span{
+.dragon-spec dt{
 
     display:block;
 
@@ -60,7 +62,11 @@
 
 }
 
-.dragon-spec strong{
+.dragon-spec dd{
+
+    margin:0;
+
+    font-weight:700;
 
     font-size:1.3rem;
 
