@@ -63,13 +63,19 @@ Sense aquest document, la persona pot entrar a `/admin` però no pot desar res: 
 1. Desa el fitxer a `public/descarregues/` amb un nom en minúscules, sense espais ni accents (`fitxa-del-drac.pdf`).
 2. A `src/data/recursos.js`, posa `fitxer: "/descarregues/fitxa-del-drac.pdf"` al recurs que toqui. Les instruccions completes són a dalt de tot del fitxer.
 
-### Afegir o canviar fotos
-Desa-les a `public/imatges/`. Abans, **comprimeix-les** (millor menys de 400 KB i uns 1600 px de costat llarg) i **treu-los les dades de GPS**: les fotos fetes amb el mòbil guarden on es van fer. Al Mac es pot fer amb:
+### Afegir fotos a la Galeria
+1. Posa les fotos originals en una carpeta (serveixen JPG, PNG i HEIC de l'iPhone).
+2. Des de la carpeta del projecte, executa:
 
-```bash
-sips --resampleWidth 1600 -s format bmp foto.jpg --out tmp.bmp
-sips -s format jpeg -s formatOptions 70 tmp.bmp --out foto-web.jpg
-```
+   ```bash
+   scripts/prepara-fotos.sh ~/Desktop/fotos-galeria
+   ```
+
+   L'script les gira bé, les redueix a 1600 px, les comprimeix, **els treu el GPS** (les fotos del mòbil guarden on es van fer) i en fa la miniatura. Les deixa a `public/imatges/galeria/`.
+3. Copia a `src/data/galeria.js` les línies que mostra l'script i omple la categoria i la descripció de cada foto.
+
+### Altres fotos de la web
+Les fotos de fora de la Galeria van a `public/imatges/` i cal preparar-les igual: comprimides i sense GPS. Es pot fer amb el mateix script i moure després el fitxer resultant.
 
 ### Canviar una xarxa social
 Edita `src/data/xarxes.js`. El menú i la pàgina de Contacte la llegeixen d'allà.
