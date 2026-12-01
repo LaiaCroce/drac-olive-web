@@ -1,68 +1,102 @@
 import { useMemo, useState } from "react";
+
+import FOTOS, { CATEGORIES } from "../../data/galeria";
+import GalleryLightbox from "./GalleryLightbox";
 import "./GalleryGrid.css";
 
-const photos = [
-  { id: 1, category: "drac" },
-  { id: 2, category: "correfocs" },
-  { id: 3, category: "fogosons" },
-  { id: 4, category: "festes" },
-  { id: 5, category: "drac" },
-  { id: 6, category: "fogosons" },
-  { id: 7, category: "correfocs" },
-  { id: 8, category: "festes" },
-  { id: 9, category: "drac" },
-  { id: 10, category: "correfocs" },
-  { id: 11, category: "fogosons" },
-  { id: 12, category: "festes" },
-];
+const RUTA = "/imatges/galeria";
 
 export default function GalleryGrid() {
-  const [filter, setFilter] = useState("totes");
+  const [filtre, setFiltre] = useState("totes");
+  const [oberta, setOberta] = useState(null); // índex de la foto ampliada
 
-  const filteredPhotos = useMemo(() => {
-    if (filter === "totes") return photos;
+  // Només les categories que tenen alguna foto
+  const filtres = useMemo(
+    () => [
+      { id: "totes", etiqueta: "Totes" },
+      ...CATEGORIES.filter((c) => FOTOS.some((f) => f.categoria === c.id)),
+    ],
+    []
+  );
 
-    return photos.filter((photo) => photo.category === filter);
-  }, [filter]);
+  const fotos = useMemo(
+    () =>
+      filtre === "totes"
+        ? FOTOS
+        : FOTOS.filter((foto) => foto.categoria === filtre),
+    [filtre]
+  );
 
-  const filters = [
-    { id: "totes", label: "Totes" },
-    { id: "correfocs", label: "Correfocs" },
-    { id: "drac", label: "Drac" },
-    { id: "fogosons", label: "Fogosons" },
-    { id: "festes", label: "Festes" },
-  ];
+  const etiquetaDe = (id) =>
+    CATEGORIES.find((c) => c.id === id)?.etiqueta || id;
+
+  if (FOTOS.length === 0) {
+    return (
+      <section className="gallery-grid">
+        <div className="container">
+          <p className="gallery-grid__empty">
+            Aviat hi trobaràs les fotos de la colla.
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="gallery-grid">
       <div className="container">
-        <div className="gallery-grid__filters">
-          {filters.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              aria-pressed={filter === item.id}
-              className={filter === item.id ? "active" : ""}
-              onClick={() => setFilter(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        {filtres.length > 2 && (
+          <div
+            className="gallery-grid__filters"
+            role="group"
+            aria-label="Filtra les fotos per categoria"
+          >
+            {filtres.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                aria-pressed={filtre === item.id}
+                className={filtre === item.id ? "active" : ""}
+                onClick={() => setFiltre(item.id)}
+              >
+                {item.etiqueta}
+              </button>
+            ))}
+          </div>
+        )}
 
-        <div className="gallery-grid__grid">
-          {filteredPhotos.map((photo) => (
-            <div
-              key={photo.id}
-              className="gallery-grid__item"
-            >
-              <span>Fotografia pendent</span>
-
-              <small>{photo.category}</small>
-            </div>
+        <ul className="gallery-grid__grid">
+          {fotos.map((foto, index) => (
+            <li key={foto.fitxer}>
+              <button
+                type="button"
+                className="gallery-grid__item"
+                onClick={() => setOberta(index)}
+              >
+                <img
+                  src={`${RUTA}/mini/${foto.fitxer}`}
+                  alt={foto.descripcio}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="gallery-grid__tag">
+                  {etiquetaDe(foto.categoria)}
+                </span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
+
+      {oberta !== null && (
+        <GalleryLightbox
+          fotos={fotos}
+          index={oberta}
+          ruta={RUTA}
+          onChange={setOberta}
+          onClose={() => setOberta(null)}
+        />
+      )}
     </section>
   );
 }
