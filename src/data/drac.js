@@ -9,14 +9,17 @@
 // =========================================================
 
 const FITXA = [
+  // Respostes del qüestionari de contingut (desembre del 2026)
   { dada: "Nom", valor: "Drac Olivé" },
-  { dada: "Any de construcció", valor: "2004" },
-  { dada: "Constructor", valor: "" },
-  { dada: "Materials", valor: "" },
-  { dada: "Pes", valor: "" },
-  { dada: "Mides", valor: "" },
-  { dada: "Portadors", valor: "" },
-  { dada: "Punts de foc", valor: "" },
+  { dada: "Any de construcció", valor: "2003" },
+  { dada: "Presentació", valor: "27 de juny de 2004" },
+  { dada: "Constructor", valor: "Cristóbal Pareja Huertas" },
+  { dada: "Materials", valor: "Ferro, porexpan i fibra de vidre" },
+  { dada: "Pes", valor: "500 kg" },
+  { dada: "Mides", valor: "3 m de llarg, 3,4 m d'ample i 2,5 m d'alt" },
+  { dada: "Portadors", valor: "3 alhora" },
+  { dada: "Punts de foc", valor: "14" },
+  // Sense padrins (el qüestionari diu "-"): queda buit i no es mostra
   { dada: "Padrins", valor: "" },
 ];
 
